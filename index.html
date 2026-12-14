@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Meta Ads funnel project by Rathul Satheesh</title>
+<meta name="description" content="A practice Meta Ads project by Rathul Satheesh. I planned a lead funnel for online tutoring, with a simulator, three ad creatives, a budget split and a tracking plan. No ads were run."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05070d; --bg2:#090d18; --card:rgba(255,255,255,.035); --card2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.1); --line2:rgba(255,255,255,.18);
+  --ink:#f2f5fa; --mut:#a9b4c6; --dim:#7c879c;
+  --blue:#4f7cff; --blue2:#7aa2ff; --violet:#8b7cf6; --green:#3ecf8e; --amber:#e8b44a; --rose:#fb7185;
+  --r:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6;overflow-x:clip;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:var(--blue);color:#fff}
+a{color:var(--blue2)}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.02em;font-weight:800}
+p{margin:0}
+button,input{min-height:42px;font:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:"IBM Plex Mono",monospace}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--blue2);margin-bottom:14px}
+.eyebrow b{color:var(--dim);font-weight:500}
+section{padding:88px 0;scroll-margin-top:72px}
+.sec-head{max-width:44em;margin-bottom:38px}
+.sec-head h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:14px}
+.sec-head p{color:var(--mut);font-size:1.05rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.pill{display:inline-flex;align-items:center;gap:7px;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--green);border:1px solid rgba(62,207,142,.4);background:rgba(62,207,142,.08);padding:4px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:12px;font-weight:700;text-decoration:none;font-size:.98rem;border:1px solid var(--line2);color:var(--ink);background:var(--card2);min-height:50px;transition:border-color .18s,background .18s}
+.btn:hover{border-color:var(--blue2)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#3f6df0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(5,7,13,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:14px;padding:12px 24px;max-width:1180px;margin:0 auto}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--dim);font-weight:600}
+.navlinks{display:flex;gap:2px;margin-left:auto}
+.navlinks a{color:var(--mut);text-decoration:none;font-weight:600;font-size:.9rem;padding:8px 11px;border-radius:9px;display:inline-flex;align-items:center;min-height:40px}
+.navlinks a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:84px 0 96px;background:
+  radial-gradient(720px 460px at 78% 8%,rgba(79,124,255,.16),transparent 65%),
+  radial-gradient(560px 420px at 8% 90%,rgba(139,124,246,.1),transparent 65%),var(--bg)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(85% 75% at 50% 0%,#000 25%,transparent 100%);pointer-events:none}
+.herogrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.herogrid>*{min-width:0}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);margin-bottom:20px}
+.hero h1 .hl{color:var(--blue2)}
+.lede{font-size:1.14rem;color:var(--mut);max-width:30em}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.byline{margin-top:24px;color:var(--dim);font-size:.92rem;font-weight:600}
+.byline b{color:var(--ink)}
+
+/* walkthrough */
+.walk{background:linear-gradient(165deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line2);border-radius:20px;padding:22px;box-shadow:0 34px 80px rgba(0,0,0,.5)}
+.walk-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.pausebtn{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.85rem;min-height:38px}
+.pausebtn:hover{border-color:var(--blue2)}
+.walk-stage{position:relative;min-height:308px}
+.wstep{position:absolute;inset:0;opacity:0;transform:translateX(26px);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+.wstep.on{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s ease,transform .45s ease}
+.wstep .wlabel{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.fragment{background:rgba(5,7,13,.55);border:1px solid var(--line);border-radius:14px;padding:18px}
+.adhead{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--violet));display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+.adhead b{display:block;font-size:.9rem;line-height:1.25}
+.adhead span{font-size:.76rem;color:var(--dim)}
+.adart{border-radius:12px;padding:20px;background:linear-gradient(150deg,#173a8f,#0d1c44 70%);display:grid;gap:8px}
+.adart .small{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.12em;color:var(--blue2)}
+.adart .big{font-size:1.45rem;font-weight:800;line-height:1.18;letter-spacing:-.01em}
+.adart .cta{justify-self:start;background:#fff;color:#0d1c44;font-weight:800;font-size:.82rem;padding:8px 14px;border-radius:9px;margin-top:4px}
+.fieldrow{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:.94rem}
+.fieldrow:last-of-type{border-bottom:none}
+.fieldrow span{color:var(--dim);font-weight:600}
+.fieldrow b{font-weight:700;text-align:right}
+.fakebtn{margin-top:14px;background:var(--blue);color:#fff;font-weight:800;text-align:center;padding:12px;border-radius:11px}
+.scorebig{font-size:3.4rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.scorebig small{font-size:1.1rem;color:var(--dim);font-weight:600}
+.scorebar{height:10px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin:16px 0 14px}
+.scorebar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:99px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.wstep.on .scorebar i{width:95%}
+.scorelines{display:grid;gap:6px;font-size:.9rem;color:var(--mut)}
+.scorelines div{display:flex;justify-content:space-between;gap:12px}
+.scorelines b{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--ink)}
+.chat{background:#0b1f16;border:1px solid rgba(62,207,142,.25);border-radius:14px;padding:18px}
+.bubble{background:#123526;border-radius:4px 14px 14px 14px;padding:14px 16px;font-size:.98rem;max-width:92%}
+.bubble .time{display:block;text-align:right;font-size:.72rem;color:#8fc7ab;margin-top:8px;font-family:"IBM Plex Mono",monospace}
+.booked{text-align:left}
+.booked .when{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:6px 0 4px}
+.booked p{color:var(--mut);font-size:.95rem}
+.walk-foot{margin-top:18px}
+.walk-track{height:3px;background:rgba(255,255,255,.1);border-radius:99px;overflow:hidden;margin-bottom:14px}
+.walk-track i{display:block;height:100%;width:20%;background:var(--blue);border-radius:99px;transition:width .5s ease}
+.walk-dots{display:flex;gap:8px;flex-wrap:wrap}
+.walk-dots button{border:1px solid var(--line);background:transparent;color:var(--dim);border-radius:999px;padding:6px 13px;font-size:.82rem;font-weight:700;min-height:36px;transition:all .2s}
+.walk-dots button[aria-current="true"]{color:#fff;border-color:var(--blue);background:rgba(79,124,255,.18)}
+.walk-cap{margin-top:14px;font-size:.86rem;color:var(--dim)}
+
+/* explanation */
+.explain{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.explain>*{min-width:0}
+.explain h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.explain .body p{color:var(--mut);font-size:1.08rem;margin-bottom:16px}
+.explain .body strong{color:var(--ink)}
+.factrows{border-top:1px solid var(--line);margin-top:8px}
+.factrow{display:grid;grid-template-columns:130px 1fr;gap:16px;padding:15px 2px;border-bottom:1px solid var(--line)}
+.factrow span{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);padding-top:3px}
+.factrow p{color:var(--mut);font-size:.98rem;margin:0}
+.factrow p b{color:var(--ink)}
+
+/* funnel loop */
+.loop{position:relative;max-width:980px;margin:0 auto}
+.loop-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.loop-grid{position:relative;display:grid;grid-template-columns:1fr 30px 1fr 30px 1fr;grid-template-rows:auto auto auto;gap:18px 6px;align-items:stretch}
+.farrow{display:grid;place-items:center}
+.farrow::before{content:"\2192";width:28px;height:28px;display:grid;place-items:center;border:1px solid rgba(122,162,255,.5);background:rgba(79,124,255,.16);border-radius:50%;color:var(--blue2);font-size:1rem;font-weight:800;line-height:1}
+.a3::before{content:"\2193"}
+.a4::before,.a5::before{content:"\2190"}
+.a6::before{content:"\2191"}
+.node{border:1px solid var(--line);background:#0a0f1c;color:var(--ink);border-radius:14px;padding:16px 18px;text-align:left;transition:border-color .2s,background .2s,transform .2s;min-height:0}
+.node span{display:block;font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.node b{font-size:1.32rem;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.node:hover{border-color:var(--line2)}
+.node[aria-current="true"]{border-color:var(--blue);background:#12204a;transform:scale(1.02)}
+.node[aria-current="true"] span{color:var(--blue2)}
+.n1{grid-area:1/1}.a1{grid-area:1/2}.n2{grid-area:1/3}.a2{grid-area:1/4}.n3{grid-area:1/5}
+.a6{grid-area:2/1}.a3{grid-area:2/5}
+.n6{grid-area:3/1}.a5{grid-area:3/2}.n5{grid-area:3/3}.a4{grid-area:3/4}.n4{grid-area:3/5}
+.loop-center{grid-area:2/2/3/5;background:linear-gradient(165deg,#101827,#0a0f1c);border:1px solid var(--line2);border-radius:18px;padding:26px 28px;display:flex;flex-direction:column;justify-content:center;min-height:168px}
+.loop-center .stage-label{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue2);margin-bottom:10px}
+.loop-center p{color:var(--mut);font-size:1.04rem;max-width:46em}
+.loop-center p b{color:var(--ink)}
+.loop-nav{display:flex;gap:10px;margin-top:20px}
+.loop-nav button{border:1px solid var(--line2);background:var(--card2);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700;font-size:.88rem;min-height:40px}
+.loop-nav button:hover{border-color:var(--blue2)}
+.loop-note{max-width:980px;margin:18px auto 0;color:var(--dim);font-size:.9rem;text-align:center}
+.fadein{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* simulator */
+.presetrow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.preset{border:1px solid var(--line2);background:transparent;color:var(--mut);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.87rem;transition:all .2s}
+.preset:hover{color:var(--ink);border-color:var(--blue2)}
+.simgrid{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;align-items:start}
+.simgrid>*{min-width:0}
+.simgrid h3{font-size:1.08rem;margin-bottom:6px}
+.simgrid .sub{color:var(--mut);font-size:.92rem;margin-bottom:20px}
+.fstage{margin-bottom:13px}
+.frow{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;font-weight:700;margin-bottom:5px;flex-wrap:wrap}
+.frow span{color:var(--dim);font-weight:600}
+.frow b{font-family:"IBM Plex Mono",monospace;color:var(--blue2);font-weight:600}
+.fbar{height:24px;background:rgba(255,255,255,.06);border-radius:8px;overflow:hidden}
+.fbar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#2f56c9,var(--blue));transition:width .45s cubic-bezier(.2,.8,.2,1);min-width:3px}
+.fstage:nth-child(3) .fbar i{background:linear-gradient(90deg,#6d5bd0,var(--violet))}
+.fstage:nth-child(4) .fbar i{background:linear-gradient(90deg,#b9822a,var(--amber))}
+.fstage:nth-child(5) .fbar i{background:linear-gradient(90deg,#c94f6d,var(--rose))}
+.fstage:nth-child(6) .fbar i{background:linear-gradient(90deg,#1f9d6c,var(--green))}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.metric{background:rgba(5,7,13,.5);border:1px solid var(--line);border-radius:13px;padding:14px}
+.metric b{font-size:1.28rem;font-weight:800;display:block;color:var(--amber);line-height:1.15;letter-spacing:-.01em}
+.metric span{font-size:.68rem;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.verdict{margin-top:18px;border:1px solid var(--line2);background:rgba(79,124,255,.07);border-radius:14px;padding:16px 18px;font-size:.95rem;color:var(--mut);transition:background .3s,border-color .3s}
+.verdict b{color:var(--ink)}
+.ctrl{margin-bottom:14px}
+.sliderrow{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center}
+.sliderrow output{font-family:"IBM Plex Mono",monospace;font-weight:600;color:var(--blue2);font-size:.95rem}
+label.flabel{font-weight:700;font-size:.94rem}
+input[type=range]{width:100%;accent-color:var(--blue);min-height:36px;cursor:pointer}
+.simnote{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:.92rem}
+
+/* creatives */
+.creatives{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.creatives>*{min-width:0}
+.creative{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.creative .mock{padding:18px 18px 0}
+.creative .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.creative h3{font-size:1.12rem}
+.creative p{color:var(--mut);font-size:.93rem}
+.creative p b{color:var(--ink)}
+.rule{border-top:1px solid var(--line);padding-top:12px;font-size:.92rem;color:var(--mut)}
+.rule b{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;display:block;margin-bottom:5px}
+.rule.kill b{color:var(--rose)}
+.rule.scale b{color:var(--green)}
+.mock .adart{min-height:168px;align-content:center}
+.mock .adart.a2{background:linear-gradient(150deg,#8a5a12,#3d2703 72%)}
+.mock .adart.a2 .small{color:var(--amber)}
+.mock .adart.a3{background:linear-gradient(150deg,#4b3a9e,#1c1445 72%)}
+.mock .adart.a3 .small{color:#c4b8ff}
+.mock .steps{display:grid;gap:7px;margin-top:2px}
+.mock .steps div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:8px 12px;font-size:.86rem;font-weight:600}
+
+/* tables */
+.tablecard{padding:8px 26px 22px}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+caption{text-align:left;font-weight:800;font-size:1.05rem;padding:20px 0 6px;letter-spacing:-.01em}
+caption span{display:block;font-weight:500;color:var(--mut);font-size:.9rem;margin-top:4px;letter-spacing:0}
+th{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;text-align:left;padding:14px 12px 10px;border-bottom:1px solid var(--line2)}
+td{padding:14px 12px;border-bottom:1px solid var(--line);color:var(--mut);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--ink)}
+td .mono{color:var(--blue2);font-size:.9rem}
+td code{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:#a5f3d0;overflow-wrap:anywhere}
+.table-note{color:var(--mut);font-size:.93rem;margin-top:18px;max-width:52em}
+.table-note b{color:var(--ink)}
+
+/* next + contact */
+.nextgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.nextgrid>*{min-width:0}
+.nextlist{list-style:none;margin:0;padding:0;display:grid}
+.nextlist li{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 2px;border-bottom:1px solid var(--line);color:var(--mut);font-size:.99rem}
+.nextlist li:last-child{border-bottom:none}
+.nextlist .no{font-family:"IBM Plex Mono",monospace;color:var(--blue2);font-size:.85rem;padding-top:2px}
+.contactcard p{color:var(--mut);margin-bottom:20px}
+.contactbtns{display:grid;gap:10px}
+.contactbtns .btn{justify-content:space-between}
+footer{border-top:1px solid var(--line);padding:34px 0 38px;color:var(--dim);font-size:.9rem}
+.footin{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between}
+
+@media(max-width:1020px){
+  .herogrid{grid-template-columns:1fr;gap:44px}
+  .explain{grid-template-columns:1fr;gap:28px}
+  .simgrid,.nextgrid{grid-template-columns:1fr}
+  .creatives{grid-template-columns:1fr 1fr}
+  .navlinks a:not(.keep){display:none}
+}
+@media(max-width:760px){
+  section{padding:62px 0}
+  .hero{padding:52px 0 64px}
+  .loop-grid{grid-template-columns:1fr 30px 1fr;grid-template-rows:auto 30px auto 30px auto auto;gap:8px 6px}
+  .n1{grid-area:1/1}.a1{grid-area:1/2}.n2{grid-area:1/3}
+  .a6{grid-area:2/1}.a2{grid-area:2/3}
+  .n6{grid-area:3/1}.n3{grid-area:3/3}
+  .a5{grid-area:4/1}.a3{grid-area:4/3}
+  .n5{grid-area:5/1}.a4{grid-area:5/2}.n4{grid-area:5/3}
+  .a2::before,.a3::before{content:"\2193"}
+  .a5::before,.a6::before{content:"\2191"}
+  .loop-center{grid-area:6/1/7/4;min-height:0;padding:22px}
+  .loop-svg{display:none}
+  .creatives{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  .factrow{grid-template-columns:1fr;gap:4px}
+  .walk-stage{min-height:330px}
+  .brand span{display:none}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  .navin{padding:12px 18px}
+  .tablecard{padding:4px 18px 18px}
+  table,thead,tbody,tr,td{display:block;width:100%}
+  thead{display:none}
+  tr{padding:14px 0;border-bottom:1px solid var(--line)}
+  tr:last-child{border-bottom:none}
+  td{border-bottom:none;padding:4px 0;display:grid;grid-template-columns:118px 1fr;gap:12px}
+  td::before{content:attr(data-label);font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;color:var(--dim);padding-top:4px}
+  td:first-child{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="navin">
+  <a class="brand" href="#top">Rathul Satheesh <span>/ Meta Ads project</span></a>
+  <div class="navlinks">
+    <a href="#project">Project</a>
+    <a href="#funnel">Funnel</a>
+    <a href="#simulator">Simulator</a>
+    <a href="#creatives">Creatives</a>
+    <a href="#budget">Budget</a>
+    <a class="keep" href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="herogrid">
+    <div>
+      <p class="eyebrow">Meta Ads practice project</p>
+      <h1>I planned a Meta Ads funnel for <span class="hl">online tutoring.</span></h1>
+      <p class="lede">How I would turn parent interest into booked demo classes, and judge whether it was working.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#funnel">See the funnel</a>
+        <a class="btn" href="#simulator">Try the simulator</a>
+      </div>
+      <p class="byline">By <b>Rathul Satheesh</b>. No ads were run.</p>
+    </div>
+
+    <div class="walk" aria-label="Animated walkthrough of one simulated lead">
+      <div class="walk-head">
+        <span class="pill">Simulated example</span>
+        <button class="pausebtn" id="walkPause" type="button" aria-pressed="false">Pause</button>
+      </div>
+      <div class="walk-stage" id="walkStage">
+        <div class="wstep on">
+          <p class="wlabel">1. Sees the ad</p>
+          <div class="fragment">
+            <div class="adhead"><div class="avatar">T</div><div><b>Tutoring Co.</b><span>Sponsored</span></div></div>
+            <div class="adart"><span class="small">CLASSES 9 TO 10</span><span class="big">Class 10 maths in small live batches.</span><span class="cta">Book a free demo</span></div>
+          </div>
+        </div>
+        <div class="wstep">
+          <p class="wlabel">2. Fills the form</p>
+          <div class="fragment">
+            <div class="fieldrow"><span>Parent</span><b>Example parent</b></div>
+            <div class="fieldrow"><span>Class</span><b>Class 10</b></div>
+            <div class="fieldrow"><span>Subject</span><b>Maths</b></div>
+            <div class="fieldrow"><span>Demo time</span><b>Saturday, 5:00 pm</b></div>
+            <div class="fakebtn">Submit</div>
+          </div>
+        </div>
+        <div class="wstep">
+          <p class="wlabel">3. Gets scored</p>
+          <div class="fragment">
+            <div class="scorebig">95<small> / 100</small></div>
+            <div class="scorebar"><i></i></div>
+            <div class="scorelines">
+              <div><span>Class and board fit</span><b>30</b></div>
+              <div><span>Subject match</span><b>20</b></div>
+              <div><span>Demo time selected</span><b>35</b></div>
+              <div><span>WhatsApp reachable</span><b>10</b></div>
+            </div>
+            <p style="margin-top:14px"><span class="pill">Qualified</span></p>
+          </div>
+        </div>
+        <div class="wstep">
+          <p class="wlabel">4. Gets a WhatsApp message</p>
+          <div class="chat">
+            <div class="bubble">Your free Class 10 maths demo is Saturday at 5:00 pm. Reply YES to confirm.<span class="time">5:02 pm</span></div>
+          </div>
+        </div>
+        <div class="wstep">
+          <p class="wlabel">5. Books the demo</p>
+          <div class="fragment booked">
+            <span class="pill">Demo booked</span>
+            <p class="when">Saturday, 5:00 pm</p>
+            <p>Class 10 maths, live teacher. Reminder one hour before.</p>
+          </div>
+        </div>
+      </div>
+      <div class="walk-foot">
+        <div class="walk-track"><i id="walkTrack"></i></div>
+        <div class="walk-dots" id="walkDots" role="group" aria-label="Walkthrough steps"></div>
+        <p class="walk-cap">One invented parent. Not a real lead.</p>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<main>
+
+<section id="project"><div class="wrap">
+  <div class="explain">
+    <div>
+      <p class="eyebrow"><b>01</b> &nbsp;The project</p>
+      <h2>What I planned, in plain terms.</h2>
+    </div>
+    <div class="body">
+      <p>I did not run any ads. I planned the campaign, funnel, tracking and decision rules, then built a simulator to test my assumptions. Every number here is an assumption, not a result.</p>
+      <div class="factrows">
+        <div class="factrow"><span>Offer</span><p>Live online tutoring, <b>Classes 7 to 12 and JEE</b>, UAE and India. A free demo is the first step.</p></div>
+        <div class="factrow"><span>Audience</span><p><b>Parents and guardians only.</b> Meta limits under 18 targeting to age and location, so I cannot target students by exam interest. Parents pay, so ads speak to them.</p></div>
+        <div class="factrow"><span>Goal</span><p>Booked demos that lead to enrolments, judged on <b>cost per enrolment</b>, not cost per lead.</p></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="funnel" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow"><b>02</b> &nbsp;Funnel</p>
+    <h2>Click through the funnel.</h2>
+    <p>My starting assumptions for one modelled month at &#8377;1,50,000. Select a stage.</p>
+  </div>
+  <div class="loop">
+    <svg class="loop-svg" viewBox="0 0 980 520" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="90" y="52" width="800" height="416" rx="120" fill="none" stroke="rgba(122,162,255,.28)" stroke-width="1.5" stroke-dasharray="5 7"/>
+    </svg>
+    <div class="loop-grid" id="loopGrid">
+      <button class="node n1" type="button" data-stage="0"><span>Impressions</span><b>4,16,667</b></button>
+      <div class="farrow a1" aria-hidden="true"></div>
+      <button class="node n2" type="button" data-stage="1"><span>Link clicks</span><b>7,500</b></button>
+      <div class="farrow a2" aria-hidden="true"></div>
+      <button class="node n3" type="button" data-stage="2"><span>Leads</span><b>1,350</b></button>
+      <div class="farrow a6" aria-hidden="true"></div>
+      <div class="farrow a3" aria-hidden="true"></div>
+      <div class="loop-center">
+        <p class="stage-label" id="stageLabel"></p>
+        <p id="stageText"></p>
+        <div class="loop-nav">
+          <button type="button" id="stagePrev">Previous</button>
+          <button type="button" id="stageNext">Next stage</button>
+        </div>
+      </div>
+      <button class="node n6" type="button" data-stage="5"><span>Enrolments</span><b>39</b></button>
+      <div class="farrow a5" aria-hidden="true"></div>
+      <button class="node n5" type="button" data-stage="4"><span>Demos attended</span><b>177</b></button>
+      <div class="farrow a4" aria-hidden="true"></div>
+      <button class="node n4" type="button" data-stage="3"><span>Qualified leads</span><b>567</b></button>
+    </div>
+  </div>
+  <p class="loop-note">Qualified lead and enrolment events go back to Meta, so the next round learns from quality.</p>
+</div></section>
+
+<section id="simulator" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow"><b>03</b> &nbsp;Simulator</p>
+    <h2>Change the assumptions.</h2>
+    <p>Move a slider to see how each assumption changes the cost.</p>
+  </div>
+  <div class="presetrow">
+    <button class="preset" type="button" data-preset="base">Starting assumptions</button>
+    <button class="preset" type="button" data-preset="junk">Cheap junk leads</button>
+    <button class="preset" type="button" data-preset="quality">Quality first</button>
+    <button class="preset" type="button" data-preset="scale">Higher spend</button>
+  </div>
+  <div class="simgrid">
+    <div class="card">
+      <h3>Modelled month</h3>
+      <p class="sub">Starting point: &#8377;111 per lead, &#8377;3,854 per enrolment.</p>
+      <div id="funnelBars"></div>
+      <div class="metrics">
+        <div class="metric"><span>Cost per click</span><b id="mCpc">&#8377;20</b></div>
+        <div class="metric"><span>Cost per lead</span><b id="mCpl">&#8377;111</b></div>
+        <div class="metric"><span>Cost per qualified</span><b id="mCpq">&#8377;265</b></div>
+        <div class="metric"><span>Demo show up rate</span><b id="mShow">65%</b></div>
+        <div class="metric"><span>Cost per enrolment</span><b id="mCpe">&#8377;3,854</b></div>
+      </div>
+      <div class="verdict" id="verdict"><b>My read:</b> <span id="verdictText"></span></div>
+    </div>
+    <div class="card">
+      <h3>Assumptions</h3>
+      <p class="sub">Seven numbers drive the whole model.</p>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sSpend">Monthly spend</label><output id="oSpend"></output></div><input type="range" id="sSpend" min="30000" max="500000" step="5000" value="150000"></div>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sCpc">Cost per click</label><output id="oCpc"></output></div><input type="range" id="sCpc" min="8" max="60" step="1" value="20"></div>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sCvr">Click to lead rate</label><output id="oCvr"></output></div><input type="range" id="sCvr" min="5" max="35" step="1" value="18"></div>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sQual">Qualified rate</label><output id="oQual"></output></div><input type="range" id="sQual" min="15" max="70" step="1" value="42"></div>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sDemo">Qualified to demo booked</label><output id="oDemo"></output></div><input type="range" id="sDemo" min="15" max="75" step="1" value="48"></div>
+      <div class="ctrl"><div class="sliderrow"><label class="flabel" for="sShow">Demo show up rate</label><output id="oShow"></output></div><input type="range" id="sShow" min="30" max="90" step="1" value="65"></div>
+      <div class="ctrl" style="margin-bottom:0"><div class="sliderrow"><label class="flabel" for="sEnrol">Attended to enrolled</label><output id="oEnrol"></output></div><input type="range" id="sEnrol" min="5" max="45" step="1" value="22"></div>
+      <p class="simnote">Try 15% qualified. Cost per lead can look low while enrolment cost rises.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="creatives" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow"><b>04</b> &nbsp;Creatives</p>
+    <h2>Three ads I would test.</h2>
+    <p>Each ad tests one idea and gets its own kill and scale rule, written before any spend.</p>
+  </div>
+  <div class="creatives">
+    <article class="card creative">
+      <div class="mock">
+        <div class="adhead"><div class="avatar">T</div><div><b>Tutoring Co.</b><span>Sponsored</span></div></div>
+        <div class="adart"><span class="small">VIDEO</span><span class="big">Board year, and maths still is not clicking?</span><span class="cta">Book a free demo</span></div>
+      </div>
+      <div class="body">
+        <h3>Parent worry video</h3>
+        <p><b>Idea:</b> naming the parent worry earns the click. Judged on qualified rate.</p>
+        <p class="rule kill"><b>Kill if</b>Click rate above 2% but under 40% of 30 leads qualify.</p>
+        <p class="rule scale"><b>Scale if</b>45% or more qualify at &#8377;140 or less per lead for three days. Budget up 20%.</p>
+      </div>
+    </article>
+    <article class="card creative">
+      <div class="mock">
+        <div class="adhead"><div class="avatar">T</div><div><b>Tutoring Co.</b><span>Sponsored</span></div></div>
+        <div class="adart a2"><span class="small">STATIC</span><span class="big">Small batches. Weekly tests. Parent reports.</span><span class="cta">Book a free demo</span></div>
+      </div>
+      <div class="body">
+        <h3>How it works static</h3>
+        <p><b>Idea:</b> showing the system reassures parents. Judged on cost per qualified lead.</p>
+        <p class="rule kill"><b>Kill if</b>Click rate under 0.8% after 8,000 impressions.</p>
+        <p class="rule scale"><b>Scale if</b>Cost per qualified lead beats the video, even at a higher cost per lead.</p>
+      </div>
+    </article>
+    <article class="card creative">
+      <div class="mock">
+        <div class="adhead"><div class="avatar">T</div><div><b>Tutoring Co.</b><span>Sponsored</span></div></div>
+        <div class="adart a3"><span class="small">CAROUSEL</span><span class="big">Questions parents ask</span>
+          <div class="steps"><div>Batch size?</div><div>Fees?</div><div>Who teaches?</div></div>
+          <span class="cta">See the answers</span></div>
+      </div>
+      <div class="body">
+        <h3>Objection carousel</h3>
+        <p><b>Idea:</b> past visitors are stuck on details. Judged on demo bookings.</p>
+        <p class="rule kill"><b>Kill if</b>Frequency passes 4 and demo bookings fall. I rest it.</p>
+        <p class="rule scale"><b>Scale if</b>12% or more of warm leads book a demo. I add a fees card.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<section id="budget" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow"><b>05</b> &nbsp;Budget and tracking</p>
+    <h2>Where the money and data go.</h2>
+    <p>Meta guidance is about 50 optimisation events per ad set each week. Booked demos would fall far short in smaller cells, so I optimise for a shallower event. The warm pool still gets only about 32 leads a week, under 50, so it may stay in learning limited.</p>
+  </div>
+  <div class="card tablecard">
+    <table>
+      <caption>Budget split <span>Only the India cell clears 50 qualified leads a week in my model.</span></caption>
+      <thead><tr><th>Ad set</th><th>Share</th><th>Monthly budget</th><th>Optimisation event</th><th>Qualified per week</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Ad set"><b>India parents</b>, Classes 9 to 12 and JEE</td><td data-label="Share"><span class="mono">50%</span></td><td data-label="Budget"><span class="mono">&#8377;75,000</span></td><td data-label="Event">Qualified lead</td><td data-label="Qualified / week"><span class="mono">About 76</span></td></tr>
+        <tr><td data-label="Ad set"><b>UAE parents</b>, Classes 7 to 12</td><td data-label="Share"><span class="mono">35%</span></td><td data-label="Budget"><span class="mono">&#8377;52,500</span></td><td data-label="Event">Lead</td><td data-label="Qualified / week"><span class="mono">About 37</span></td></tr>
+        <tr><td data-label="Ad set"><b>Warm pool</b>, site and form visitors</td><td data-label="Share"><span class="mono">15%</span></td><td data-label="Budget"><span class="mono">&#8377;22,500</span></td><td data-label="Event">Lead</td><td data-label="Qualified / week"><span class="mono">About 18</span></td></tr>
+      </tbody>
+    </table>
+    <table style="margin-top:14px">
+      <caption>Tracking plan <span>What I would set up and check before launch.</span></caption>
+      <thead><tr><th>Event</th><th>Sent from</th><th>When</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Event"><code>Lead</code></td><td data-label="Sent from">Pixel and Conversions API</td><td data-label="When">Form submitted, shared event ID for deduplication</td></tr>
+        <tr><td data-label="Event"><code>QualifiedLead</code></td><td data-label="Sent from">CRM via Conversions API</td><td data-label="When">Score reaches 70 with a demo time selected</td></tr>
+        <tr><td data-label="Event"><code>DemoBooked</code></td><td data-label="Sent from">CRM via Conversions API</td><td data-label="When">Parent confirms a demo time</td></tr>
+        <tr><td data-label="Event"><code>Enrolment</code></td><td data-label="Sent from">CRM via Conversions API</td><td data-label="When">Student enrols</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">Every ad link carries <b>utm_source, utm_medium, utm_campaign and utm_content</b>, so each lead traces back to one creative.</p>
+  </div>
+</div></section>
+
+<section id="contact" style="padding-top:8px"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow"><b>06</b> &nbsp;Next</p>
+    <h2>What I would test next.</h2>
+  </div>
+  <div class="nextgrid">
+    <div class="card" style="padding:8px 26px">
+      <ul class="nextlist">
+        <li><span class="no">01</span><span>A shorter form: lead rate up, qualified rate held?</span></li>
+        <li><span class="no">02</span><span>WhatsApp confirmation versus email alone for attendance.</span></li>
+        <li><span class="no">03</span><span>Static versus video on cost per qualified lead.</span></li>
+        <li><span class="no">04</span><span>Whether my lead score predicts attendance, checked against real outcomes.</span></li>
+      </ul>
+    </div>
+    <div class="card contactcard">
+      <h3 style="font-size:1.15rem;margin-bottom:10px">Contact</h3>
+      <p>I am Rathul Satheesh, a first year BTech Mechatronics student. Happy to walk through any part of this.</p>
+      <div class="contactbtns">
+        <a class="btn primary" href="mailto:rathulsath@gmail.com">Email me <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="https://www.linkedin.com/in/rathul-satheesh-5793a9456/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="https://github.com/rathul67" target="_blank" rel="noopener">GitHub <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap footin">
+  <span>Rathul Satheesh</span>
+  <span>Practice project. No ads were run and no results are claimed.</span>
+</div></footer>
+
+<script>
+function $(id){ return document.getElementById(id); }
+function inr(n){ return '\u20B9' + Math.round(n).toLocaleString('en-IN'); }
+function num(n){ return Math.round(n).toLocaleString('en-IN'); }
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- walkthrough ---------- */
+(function(){
+  var steps = Array.prototype.slice.call(document.querySelectorAll('.wstep'));
+  var labels = ['Ad','Form','Score','WhatsApp','Demo'];
+  var dotsBox = $('walkDots'), track = $('walkTrack'), pauseBtn = $('walkPause');
+  var current = 0, timer = null, paused = reduced;
+  labels.forEach(function(label, i){
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    b.addEventListener('click', function(){ show(i); restart(); });
+    dotsBox.appendChild(b);
+  });
+  var dots = Array.prototype.slice.call(dotsBox.children);
+  function show(i){
+    current = (i + steps.length) % steps.length;
+    steps.forEach(function(s, j){ s.classList.toggle('on', j === current); });
+    dots.forEach(function(d, j){ d.setAttribute('aria-current', j === current ? 'true' : 'false'); });
+    track.style.width = ((current + 1) / steps.length * 100) + '%';
+  }
+  function restart(){
+    if (timer) clearInterval(timer);
+    timer = null;
+    if (!paused){
+      timer = setInterval(function(){ show(current + 1); }, 2800);
+    }
+    pauseBtn.textContent = paused ? 'Play' : 'Pause';
+    pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+  }
+  pauseBtn.addEventListener('click', function(){ paused = !paused; restart(); });
+  show(0); restart();
+})();
+
+/* ---------- funnel loop ---------- */
+(function(){
+  var stages = [
+    { label:'Stage 1 of 6 · Impressions', text:'I check <b>reach and frequency</b> first. If the same parents see the ad too often, each click gets more expensive.' },
+    { label:'Stage 2 of 6 · Link clicks', text:'At <b>\u20B920 per click</b> and a 1.8% click rate target, weak clicks point to the creative or the audience.' },
+    { label:'Stage 3 of 6 · Leads', text:'<b>18% of clicks</b> become leads in the model. Many clicks with few leads points to the form or landing page.' },
+    { label:'Stage 4 of 6 · Qualified leads', text:'I score class fit 30, subject 20, demo time 35 and reachable WhatsApp 15. A lead qualifies only at <b>70 or more with a demo time selected</b>. Without a demo time the highest score is 65, so a reachable number alone goes to follow up, not priority. A phone number is contactability, not intent.' },
+    { label:'Stage 5 of 6 · Demos attended', text:'<b>48% of qualified leads book</b> and 65% of those attend in the model. Low attendance is a reminder and timing problem first.' },
+    { label:'Stage 6 of 6 · Enrolments', text:'<b>22% of attended demos enrol</b> in the model, at \u20B93,854 per enrolment. I send that event back to Meta and the loop starts again.' }
+  ];
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('.node'));
+  var labelEl = $('stageLabel'), textEl = $('stageText');
+  var current = 0;
+  function show(i){
+    current = (i + stages.length) % stages.length;
+    nodes.forEach(function(n){
+      n.setAttribute('aria-current', +n.getAttribute('data-stage') === current ? 'true' : 'false');
+    });
+    labelEl.textContent = stages[current].label;
+    textEl.innerHTML = stages[current].text;
+    if (!reduced){
+      textEl.classList.remove('fadein'); void textEl.offsetWidth; textEl.classList.add('fadein');
+    }
+  }
+  nodes.forEach(function(n){
+    n.addEventListener('click', function(){ show(+n.getAttribute('data-stage')); });
+  });
+  $('stagePrev').addEventListener('click', function(){ show(current - 1); });
+  $('stageNext').addEventListener('click', function(){ show(current + 1); });
+  show(0);
+})();
+
+/* ---------- simulator (original calculations) ---------- */
+var sliderIds = ['sSpend','sCpc','sCvr','sQual','sDemo','sShow','sEnrol'];
+function val(id){ return +$(id).value; }
+function syncFunnel(){
+  var spend = val('sSpend'), cpc = val('sCpc'), cvr = val('sCvr')/100, qual = val('sQual')/100,
+      demo = val('sDemo')/100, showRate = val('sShow')/100, enrol = val('sEnrol')/100;
+  $('oSpend').textContent = inr(spend);
+  $('oCpc').textContent = inr(cpc);
+  $('oCvr').textContent = val('sCvr') + '%';
+  $('oQual').textContent = val('sQual') + '%';
+  $('oDemo').textContent = val('sDemo') + '%';
+  $('oShow').textContent = val('sShow') + '%';
+  $('oEnrol').textContent = val('sEnrol') + '%';
+
+  var clicks = spend / cpc, leads = clicks * cvr, qualified = leads * qual,
+      demos = qualified * demo, attended = demos * showRate, enrolled = attended * enrol,
+      impressions = clicks / 0.018;
+  var stagesData = [
+    ['Ad impressions', 'at 1.8% click rate target', impressions],
+    ['Link clicks', inr(cpc) + ' per click', clicks],
+    ['Leads', val('sCvr') + '% of clicks convert', leads],
+    ['Qualified leads', val('sQual') + '% pass quality checks', qualified],
+    ['Demos booked to attended', val('sDemo') + '% book, ' + val('sShow') + '% show up', attended],
+    ['Enrolments', val('sEnrol') + '% of attended demos', enrolled]
+  ];
+  var max = stagesData[0][2], html = '';
+  stagesData.forEach(function(s){
+    var pct = Math.max(1.2, Math.pow(s[2] / max, 0.42) * 100);
+    html += '<div class="fstage"><div class="frow"><div>' + s[0] + ' <span>\u00B7 ' + s[1] + '</span></div><b>' + num(s[2]) + '</b></div>' +
+            '<div class="fbar"><i style="width:' + pct.toFixed(1) + '%"></i></div></div>';
+  });
+  $('funnelBars').innerHTML = html;
+
+  var cpl = leads ? spend / leads : 0, cpq = qualified ? spend / qualified : 0, cpe = enrolled ? spend / enrolled : 0;
+  $('mCpc').textContent = inr(cpc);
+  $('mCpl').textContent = inr(cpl);
+  $('mCpq').textContent = inr(cpq);
+  $('mShow').textContent = val('sShow') + '%';
+  $('mCpe').textContent = inr(cpe);
+
+  var v = $('verdict'), vt = $('verdictText');
+  if (val('sQual') < 25 && cpl < 130){
+    vt.textContent = 'Cost per lead looks low at ' + inr(cpl) + ', but only ' + val('sQual') + '% qualify, so each enrolment costs ' + inr(cpe) + '. This is the cheap lead trap I want to avoid.';
+    v.style.borderColor = 'rgba(251,113,133,.6)'; v.style.background = 'rgba(251,113,133,.07)';
+  } else if (cpe > 8000){
+    vt.textContent = 'Cost per enrolment is ' + inr(cpe) + ', which is too high for this offer. I would check the qualified rate and show up rate before changing budget.';
+    v.style.borderColor = 'rgba(232,180,74,.6)'; v.style.background = 'rgba(232,180,74,.07)';
+  } else if (cpe < 3000 && val('sQual') >= 40){
+    vt.textContent = 'Cost per enrolment is ' + inr(cpe) + ' with a ' + val('sQual') + '% qualified rate. If real data held this for three days, I would raise budget by 20%.';
+    v.style.borderColor = 'rgba(62,207,142,.6)'; v.style.background = 'rgba(62,207,142,.08)';
+  } else {
+    vt.textContent = 'A balanced starting point. Cost per lead looks fine, but the qualified rate decides whether the model works.';
+    v.style.borderColor = ''; v.style.background = '';
+  }
+}
+sliderIds.forEach(function(id){ $(id).addEventListener('input', syncFunnel); });
+
+var presets = {
+  base:    { sSpend:150000, sCpc:20, sCvr:18, sQual:42, sDemo:48, sShow:65, sEnrol:22 },
+  junk:    { sSpend:150000, sCpc:11, sCvr:26, sQual:16, sDemo:35, sShow:48, sEnrol:14 },
+  quality: { sSpend:150000, sCpc:34, sCvr:14, sQual:58, sDemo:58, sShow:76, sEnrol:28 },
+  scale:   { sSpend:400000, sCpc:24, sCvr:17, sQual:44, sDemo:50, sShow:68, sEnrol:23 }
+};
+document.querySelectorAll('[data-preset]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var p = presets[b.getAttribute('data-preset')];
+    Object.keys(p).forEach(function(id){ $(id).value = p[id]; });
+    syncFunnel();
+  });
+});
+syncFunnel();
+</script>
+</body>
+</html>
